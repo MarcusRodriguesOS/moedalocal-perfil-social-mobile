@@ -54,7 +54,7 @@ jobs:
       - run: |
           cd ios/App
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -destination "platform=iOS,device=iPhone 15" build
+            -destination "platform=iOS Simulator,device=iPad (10th generation)" build
 
       - uses: actions/upload-artifact@v4
         with:
