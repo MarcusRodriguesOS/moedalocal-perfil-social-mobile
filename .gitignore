@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+
+# Android build outputs
+android/app/build
+android/build
+android/.gradle
+android/cbuild
+android/app/.gradle
+
+# iOS build outputs
+ios/Build
+ios/App/Build
+ios/Pods
+ios/Podfile.lock
+ios/App/xcworkspace
+*.xcworkspace
+

@@ -1,0 +1,85 @@
+name: Mobile Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android (APK debug)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - uses: android-actions/setup-android@v4
+        with:
+          sdk-licenses: "y"
+
+      - run: npx cap sync android
+
+      # Build debug (sem keystore). Para release, substitua por assembleRelease
+      # e configure a assinatura em android/app/build.gradle.
+      - run: ./gradlew assembleDebug
+        working-directory: android
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+
+  ios:
+    name: iOS (compile — simulator)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - run: npx cap sync ios
+
+      # Build para o simulador (sem assinatura). Isso valida a compilação do
+      # projeto. Para gerar um .ipa instalável na store, adicione a assinatura
+      # com seu certificado (.p12) e provisioning profile (ver seção abaixo).
+      - run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination "simulator:iPhone 15" build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-app
+          path: ios/App/Build/Release/App.app
+
+      # =====================================================================
+      # ASSINATURA PARA A STORE (descomente quando tiver Apple Developer Program)
+      # =====================================================================
+      # - uses: actions/upload-artifact@v4
+      #   with:
+      #     name: ios-p12
+      #     path: ~/p12.zip          # você sobe o .p12 como secret
+      #
+      # - run: |
+      #     # Escrita do certificado e do profile a partir dos secrets
+      #     mkdir -p ~/certs
+      #     echo "${{ secrets.APPLE_P12 }}" | base64 -d > ~/certs/App.p12
+      #     echo "${{ secrets.APPLE_PROFILE }}" | base64 -d > ~/certs/profile.plist
+      #     cd ios/App
+      #     xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+      #       -archivePath ~/App.xca \
+      #       CODE_SIGN_IDENTITY="${{ secrets.CODE_SIGN_IDENTITY }}" \
+      #       CODE_SIGN_PASSWORD="${{ secrets.CODE_SIGN_PASSWORD }}" \
+      #       PROVISIONING_PROFILE="${{ secrets.PROVISIONING_PROFILE }}" \
+      #       -archiveOptions -archiveIntermediate -archiveSigningStyle "development" \
+      #       build
+      #   # (Ajuste o nome do perfil ao seu caso. Em produção use "adhoc".)

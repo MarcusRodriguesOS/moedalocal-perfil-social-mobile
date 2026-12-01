@@ -1,0 +1,10 @@
+{
+  "appId": "com.moedalocal.perfilsocial",
+  "appName": "Moeda Local",
+  "webDir": "./public",
+  "server": {
+    "url": "https://moedalocal.com.br",
+    "scheme": "https"
+  },
+  "plugins": {}
+}
