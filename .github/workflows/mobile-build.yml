@@ -14,13 +14,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - run: npm ci
 
       - uses: android-actions/setup-android@v4
         with:
-          sdk-licenses: "y"
+          accept-android-sdk-licenses: "y"
 
       - run: npx cap sync android
 
@@ -36,13 +36,13 @@ jobs:
 
   ios:
     name: iOS (compile — simulator)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - run: npm ci
 
