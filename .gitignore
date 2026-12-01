@@ -16,3 +16,4 @@ ios/Podfile.lock
 ios/App/xcworkspace
 *.xcworkspace
 
+apps/

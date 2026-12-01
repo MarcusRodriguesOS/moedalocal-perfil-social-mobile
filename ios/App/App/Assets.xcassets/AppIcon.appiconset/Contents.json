@@ -1,10 +1,94 @@
 {
   "images" : [
     {
+      "filename" : "AppIcon-100@1x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "100x100"
+    },
+    {
+      "filename" : "AppIcon-100@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "100x100"
+    },
+    {
+      "filename" : "AppIcon-100@3x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "100x100"
+    },
+    {
+      "filename" : "AppIcon-167@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "167x167"
+    },
+    {
+      "filename" : "AppIcon-180@1x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "180x180"
+    },
+    {
+      "filename" : "AppIcon-180@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "180x180"
+    },
+    {
+      "filename" : "AppIcon-180@3x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "180x180"
+    },
+    {
+      "filename" : "AppIcon-200@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "200x200"
+    },
+    {
+      "filename" : "AppIcon-256@1x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "256x256"
+    },
+    {
+      "filename" : "AppIcon-256@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "256x256"
+    },
+    {
+      "filename" : "AppIcon-256@3x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "256x256"
+    },
+    {
+      "filename" : "AppIcon-500@1x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "500x500"
+    },
+    {
+      "filename" : "AppIcon-500@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "500x500"
+    },
+    {
       "filename" : "AppIcon-512@2x.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
+    },
+    {
+      "filename" : "AppIcon-750@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "750x750"
     }
   ],
   "info" : {
