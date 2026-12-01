@@ -53,8 +53,18 @@ jobs:
       # com seu certificado (.p12) e provisioning profile (ver seção abaixo).
       - run: |
           cd ios/App
+          # Resolva o ID (UUID) do simulador. O nome "iPad (10th generation)" tem
+          # espaços/parênteses e faz o xcodebuild descartar o destino device=,
+          # deixando só { platform:iOS Simulator } (ambíguo) e falhando a build.
+          DEVICE_ID=$(xcrun simctl list devices | grep "iPad (10th generation)" | head -1 | grep -oE '\([a-f0-9-]+\)' | tr -d '()')
+          if [ -z "${DEVICE_ID}" ]; then
+            echo "ERRO: simulador iPad (10th generation) não encontrado"
+            xcrun simctl list devices
+            exit 1
+          fi
+          echo "DEVICE_ID=${DEVICE_ID}"
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -destination "platform=iOS Simulator,device=iPad (10th generation)" build
+            -destination "platform=iOS Simulator,id=${DEVICE_ID}" build
 
       - uses: actions/upload-artifact@v4
         with:
